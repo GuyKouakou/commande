@@ -22,3 +22,7 @@ Deux méthodes sont disponibles. L'installation persistante est recommandée pou
 
 ```bash
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z
+
+## Lien pour le speckit
+
+https://github.com/github/spec-kit
