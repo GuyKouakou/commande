@@ -18,11 +18,13 @@ Avant de commencer, assurez-vous de disposer des éléments suivants :
 
 Deux méthodes sont disponibles. L'installation persistante est recommandée pour un usage régulier.
 
+## Lien pour le speckit
+
+https://github.com/github/spec-kit
+
 ### Méthode 1 : Installation persistante (recommandée)
 
 ```bash
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z
 
-## Lien pour le speckit
 
-https://github.com/github/spec-kit
