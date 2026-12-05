@@ -1,0 +1,222 @@
+openapi: 3.0.3
+info:
+  title: API Gestion de commandes
+  version: 1.0.0
+  description: Contrat REST v1 — créer, consulter, lister, confirmer, annuler.
+servers:
+  - url: http://localhost:8080
+    description: Local
+paths:
+  /api/commandes:
+    post:
+      operationId: createCommande
+      summary: Créer une commande
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommandeRequest'
+      responses:
+        '201':
+          description: Commande créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandeResponse'
+        '400':
+          description: Données invalides
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      operationId: listCommandes
+      summary: Lister les commandes
+      parameters:
+        - name: clientId
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filtre optionnel par identifiant client
+      responses:
+        '200':
+          description: Liste (éventuellement vide)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CommandeResponse'
+  /api/commandes/{id}:
+    get:
+      operationId: getCommande
+      summary: Consulter une commande
+      parameters:
+        - $ref: '#/components/parameters/CommandeId'
+      responses:
+        '200':
+          description: Détail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandeResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/commandes/{id}/confirmations:
+    post:
+      operationId: confirmCommande
+      summary: Confirmer une commande (CREATED → CONFIRMED)
+      parameters:
+        - $ref: '#/components/parameters/CommandeId'
+      responses:
+        '200':
+          description: Confirmée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandeResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Transition non autorisée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/commandes/{id}/annulations:
+    post:
+      operationId: cancelCommande
+      summary: Annuler une commande (CREATED → CANCELLED)
+      parameters:
+        - $ref: '#/components/parameters/CommandeId'
+      responses:
+        '200':
+          description: Annulée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandeResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Transition non autorisée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  parameters:
+    CommandeId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    CreateCommandeRequest:
+      type: object
+      required: [clientId, lignes]
+      properties:
+        clientId:
+          type: string
+          minLength: 1
+          example: CLI-42
+        lignes:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/LigneRequest'
+    LigneRequest:
+      type: object
+      required: [referenceArticle, quantite, prixUnitaire]
+      properties:
+        referenceArticle:
+          type: string
+          minLength: 1
+          example: SKU-ABC
+        quantite:
+          type: integer
+          minimum: 1
+          example: 2
+        prixUnitaire:
+          type: number
+          format: double
+          minimum: 0
+          example: 19.99
+    CommandeResponse:
+      type: object
+      required:
+        - id
+        - clientId
+        - statut
+        - lignes
+        - montantTotal
+        - creeeLe
+      properties:
+        id:
+          type: string
+          format: uuid
+        clientId:
+          type: string
+        statut:
+          $ref: '#/components/schemas/StatutCommande'
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/LigneResponse'
+        montantTotal:
+          type: number
+          format: double
+        creeeLe:
+          type: string
+          format: date-time
+        confirmeeLe:
+          type: string
+          format: date-time
+          nullable: true
+    LigneResponse:
+      type: object
+      required: [referenceArticle, quantite, prixUnitaire, montantLigne]
+      properties:
+        referenceArticle:
+          type: string
+        quantite:
+          type: integer
+        prixUnitaire:
+          type: number
+          format: double
+        montantLigne:
+          type: number
+          format: double
+    StatutCommande:
+      type: string
+      enum: [CREATED, CONFIRMED, CANCELLED]
+    ErrorResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        code:
+          type: string
+          description: Code d'erreur optionnel (VALIDATION, NOT_FOUND, CONFLICT)
+        details:
+          type: array
+          items:
+            type: string

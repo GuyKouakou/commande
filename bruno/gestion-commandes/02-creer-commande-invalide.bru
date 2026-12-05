@@ -1,0 +1,27 @@
+meta {
+  name: 02 Créer commande invalide (400)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/commandes
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "clientId": "",
+    "lignes": []
+  }
+}
+
+docs {
+  Doit renvoyer **400** (validation) — aucune commande créée.
+}

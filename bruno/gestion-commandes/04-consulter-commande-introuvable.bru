@@ -1,0 +1,19 @@
+meta {
+  name: 04 Consulter commande introuvable (404)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/commandes/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Attendu : **404** + code `NOT_FOUND`.
+}

@@ -9,5 +9,4 @@ class CommandeApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

@@ -1,0 +1,20 @@
+meta {
+  name: 08 Confirmer à nouveau (409)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/commandes/{{commandeId}}/confirmations
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Re-confirmation d'une commande déjà `CONFIRMED`.
+  Attendu : **409** + code `CONFLICT`.
+}

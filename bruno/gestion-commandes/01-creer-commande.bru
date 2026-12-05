@@ -1,0 +1,45 @@
+meta {
+  name: 01 Créer une commande
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/commandes
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "clientId": "{{clientId}}",
+    "lignes": [
+      {
+        "referenceArticle": "SKU-ABC",
+        "quantite": 2,
+        "prixUnitaire": 19.99
+      },
+      {
+        "referenceArticle": "SKU-XYZ",
+        "quantite": 1,
+        "prixUnitaire": 5.00
+      }
+    ]
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201 && res.getBody() && res.getBody().id) {
+    bru.setEnvVar("commandeId", res.getBody().id);
+  }
+}
+
+docs {
+  Crée une commande `CREATED` et stocke `commandeId` dans l'environnement.
+  Montant attendu : 44.98
+}

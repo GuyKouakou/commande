@@ -1,0 +1,21 @@
+meta {
+  name: 07 Confirmer une commande
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/commandes/{{commandeId}}/confirmations
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Transition CREATED → CONFIRMED.
+  Prérequis : exécuter d'abord **01 Créer une commande**.
+  Attendu : **200**, statut `CONFIRMED`, `confirmeeLe` renseigné.
+}

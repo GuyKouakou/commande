@@ -1,0 +1,21 @@
+meta {
+  name: 10 Annuler une commande
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/commandes/{{commandeIdAnnuler}}/annulations
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Transition CREATED → CANCELLED.
+  Prérequis : requête **09**.
+  Attendu : **200**, statut `CANCELLED`.
+}

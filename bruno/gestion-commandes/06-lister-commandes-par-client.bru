@@ -1,0 +1,24 @@
+meta {
+  name: 06 Lister commandes par client
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/commandes?clientId={{clientId}}
+  body: none
+  auth: none
+}
+
+params:query {
+  clientId: {{clientId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Filtre `clientId={{clientId}}` (défaut CLI-42).
+  Attendu : **200** + commandes de ce client uniquement.
+}

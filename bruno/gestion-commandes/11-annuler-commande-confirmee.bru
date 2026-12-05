@@ -1,0 +1,20 @@
+meta {
+  name: 11 Annuler commande confirmée (409)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/commandes/{{commandeId}}/annulations
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Tentative d'annulation sur la commande déjà `CONFIRMED` (id `commandeId`).
+  Attendu : **409** + code `CONFLICT`.
+}

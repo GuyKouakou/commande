@@ -1,20 +1,16 @@
 spring:
   application:
     name: commande
-  docker:
-    compose:
-      enabled: false
-  datasource:
-    url: jdbc:h2:mem:commande;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-  h2:
-    console:
-      enabled: true
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
   flyway:
-    enabled: false
+    enabled: true
+
+server:
+  port: 8080
